@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Your CODEbase data</title>
+    <style>
+      body { font-family: ui-sans-serif, system-ui, sans-serif; max-width: 46rem; margin: 3rem auto; padding: 0 1.5rem; color: #0f172a; line-height: 1.5; }
+      h1 { font-size: 1.5rem; }
+      h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; margin-top: 2.5rem; }
+      dl { display: grid; grid-template-columns: 12rem 1fr; gap: 0.5rem 1rem; margin: 0.5rem 0; }
+      dt { color: #64748b; }
+      dd { margin: 0; }
+      .note { background: #f1f5f9; padding: 1rem; border-radius: 0.5rem; font-size: 0.875rem; }
+      table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
+      td, th { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #e2e8f0; }
+    </style>
+  </head>
+  <body>
+    <h1>Everything CODEbase holds about you</h1>
+    <p class="note">
+      Exported <%= @export[:exported_at] %>. This includes fields you have hidden from other
+      members — visibility settings govern what others see, not what we hold.
+      A machine-readable copy is available as JSON from your privacy settings.
+    </p>
+
+    <h2>Profile</h2>
+    <dl>
+      <% @export[:profile].each do |key, value| %>
+        <% next if value.blank? %>
+        <dt><%= key.to_s.humanize %></dt>
+        <dd><%= value.is_a?(Hash) ? value.map { |k, v| "#{k}: #{v}" }.join(", ") : Array(value).join(", ") %></dd>
+      <% end %>
+    </dl>
+
+    <h2>Account</h2>
+    <dl>
+      <dt>Roles</dt><dd><%= @export[:account][:roles].join(", ") %></dd>
+      <dt>Digest</dt><dd><%= @export[:account][:digest_frequency] %></dd>
+      <dt>Active sessions</dt><dd><%= @export[:account][:active_sessions] %></dd>
+    </dl>
+    <table>
+      <tr><th>Sign-in method</th><th>Address</th><th>Verified</th></tr>
+      <% @export[:account][:credentials].each do |credential| %>
+        <tr>
+          <td><%= credential[:provider] %></td>
+          <td><%= credential[:email] %></td>
+          <td><%= credential[:verified_at] %></td>
+        </tr>
+      <% end %>
+    </table>
+
+    <h2>What you agreed to, and when</h2>
+    <table>
+      <tr><th>Purpose</th><th>Agreed</th><th>Recorded</th><th>Policy version</th></tr>
+      <% @export[:consents].each do |consent| %>
+        <tr>
+          <td><%= consent[:purpose].humanize %></td>
+          <td><%= consent[:granted] ? "Yes" : "No" %></td>
+          <td><%= consent[:recorded_at] %></td>
+          <td><%= consent[:policy_version] %></td>
+        </tr>
+      <% end %>
+    </table>
+
+    <% if @export[:projects].any? %>
+      <h2>Projects</h2>
+      <ul><% @export[:projects].each do |project| %><li><%= project[:title] %> — <%= project[:state] %></li><% end %></ul>
+    <% end %>
+
+    <% if @export[:investor_ratings].any? %>
+      <h2>Investors you rated</h2>
+      <ul><% @export[:investor_ratings].each do |rating| %>
+        <li>
+          <strong><%= rating[:investor] %></strong> — <%= rating[:interaction] %>,
+          <%= rating[:interaction_at] %><% if rating[:state] != "published" %> (<%= rating[:state].tr("_", " ") %>)<% end %>
+          <% if rating[:body].present? %><br><%= rating[:body] %><% end %>
+          <% if rating[:moderation_note].present? %><br><em>Moderator note: <%= rating[:moderation_note] %></em><% end %>
+        </li>
+      <% end %></ul>
+    <% end %>
+
+    <% if @export[:contact_requests_sent].any? %>
+      <h2>Introductions you sent</h2>
+      <ul><% @export[:contact_requests_sent].each do |request| %><li><strong><%= request[:to] %></strong>: <%= request[:body] %></li><% end %></ul>
+    <% end %>
+
+    <% if @export[:contact_requests_received].any? %>
+      <h2>Introductions you received</h2>
+      <ul><% @export[:contact_requests_received].each do |request| %><li><strong><%= request[:from] %></strong>: <%= request[:body] %></li><% end %></ul>
+    <% end %>
+  </body>
+</html>

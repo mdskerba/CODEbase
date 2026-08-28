@@ -1,0 +1,113 @@
+# Kamal deployment for CODEbase.
+#
+# NOT RUNNABLE AS-IS, on purpose. Every placeholder below is a decision that
+# belongs to whoever operates this (OQ-4), and one of them — the host — is also
+# a data-protection decision. Filling them in blind would be worse than leaving
+# them obviously blank.
+#
+# BEFORE THE FIRST DEPLOY, in this order:
+#
+#   1. Resolve OQ-2: who is the data controller? That determines who signs the
+#      AVVs below, and it is not a technical question.
+#   2. Provision a host in the EU. Hetzner (DE), Scaleway (FR) and OVH (FR) are
+#      the obvious candidates. P0-9 is unambiguous: "No US-region processors for
+#      personal data."
+#   3. Sign an AVV with the host and with Scaleway for transactional email.
+#      See docs/gdpr/processors.md for the checklist.
+#   4. Get DPO sign-off. G5 makes this a launch blocker, not a formality.
+#
+# See docs/gdpr/ for what each of those involves.
+
+service: codebase
+image: codebase
+
+servers:
+  web:
+    - <%= ENV.fetch("DEPLOY_WEB_HOST", "REPLACE_ME.eu-host.example") %>
+
+  # Solid Queue runs the retention layer (digests, freshness), the saved-search
+  # alerts, and the automatic erasure of dormant accounts. If this host is not
+  # running, GDPR retention obligations quietly stop being met — so it is a
+  # separate host rather than something bolted onto web.
+  job:
+    hosts:
+      - <%= ENV.fetch("DEPLOY_JOB_HOST", "REPLACE_ME.eu-host.example") %>
+    cmd: bin/jobs
+
+proxy:
+  ssl: true
+  host: <%= ENV.fetch("APP_HOST", "codebase.example") %>
+
+registry:
+  # Must also be EU-hosted if the image could ever contain a database dump or
+  # a seed file with real data. It should not, but the safe default is EU.
+  server: <%= ENV.fetch("DEPLOY_REGISTRY", "registry.example.eu") %>
+  username: <%= ENV.fetch("DEPLOY_REGISTRY_USER", "codebase") %>
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+builder:
+  arch: amd64
+
+env:
+  clear:
+    # Restricts Google sign-in. Verified server-side against the ID token's `hd`
+    # claim — this variable configures the check, it is not the check itself.
+    ALLOWED_HOSTED_DOMAIN: code.berlin
+
+    APP_HOST: <%= ENV.fetch("APP_HOST", "codebase.example") %>
+    SOLID_QUEUE_IN_PUMA: false
+
+    # P0-10 AC 2: reports must reach a NAMED administrator within 24 hours.
+    # OQ-4 is unresolved, so this needs a real person behind it before launch.
+    MODERATION_EMAIL: <%= ENV.fetch("MODERATION_EMAIL", "REPLACE_ME@code.berlin") %>
+
+    SCALEWAY_TEM_HOST: smtp.tem.scaleway.com
+    SCALEWAY_TEM_PORT: 587
+
+  secret:
+    - RAILS_MASTER_KEY
+    - CODEBASE_DATABASE_PASSWORD
+    # Until both of these exist the mailer refuses to send and says so, rather
+    # than silently dropping sign-in links.
+    - SCALEWAY_TEM_USERNAME
+    - SCALEWAY_TEM_PASSWORD
+    # Only needed once Google sign-in is switched on. Magic-link works without.
+    - GOOGLE_CLIENT_ID
+    - GOOGLE_CLIENT_SECRET
+
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"
+  shell: app exec --interactive --reuse "bash"
+  logs: app logs -f
+  dbc: app exec --interactive --reuse "bin/rails dbconsole"
+
+  # The two that matter operationally.
+  metrics: app exec --reuse "bin/rails metrics:leading metrics:lagging"
+  kill_check: app exec --reuse "bin/rails metrics:kill_criteria"
+
+volumes:
+  - "codebase_storage:/rails/storage"
+
+asset_path: /rails/public/assets
+
+builder:
+  arch: amd64
+  args:
+    RUBY_VERSION: 3.4.10
+
+accessories:
+  db:
+    image: postgres:17
+    # MUST be an EU host. This is the machine that holds every member's
+    # personal data.
+    host: <%= ENV.fetch("DEPLOY_DB_HOST", "REPLACE_ME.eu-host.example") %>
+    port: "127.0.0.1:5432:5432"
+    env:
+      clear:
+        POSTGRES_USER: codebase
+        POSTGRES_DB: codebase_production
+      secret:
+        - POSTGRES_PASSWORD
+    directories:
+      - data:/var/lib/postgresql/data

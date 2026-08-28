@@ -1,0 +1,23 @@
+Hello<%= " #{@person.full_name}" if @person.full_name.present? %>,
+
+You asked to delete your CODEbase account. Nothing has been deleted yet.
+
+To confirm, use this link:
+
+<%= @url %>
+
+The link works once and expires in <%= @expires_in %>.
+
+WHAT WILL HAPPEN
+
+  * Your profile, your credentials and your messages are permanently deleted.
+  * Projects you worked on stay in the archive, but your name is replaced with
+    "Former member" — the work belongs to the whole team, and deleting it would
+    remove other people's record of what they built.
+  * This cannot be undone.
+
+If you did not ask for this, ignore this email and nothing will change. You
+may also want to sign out of any shared computers.
+
+--
+CODEbase

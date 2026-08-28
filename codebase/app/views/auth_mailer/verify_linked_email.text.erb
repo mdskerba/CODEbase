@@ -1,0 +1,15 @@
+Hello<%= " #{@person.full_name}" if @person.full_name.present? %>,
+
+You asked to add this address to your CODEbase account, so that you keep access
+after your @code.berlin account is deactivated.
+
+Confirm it here:
+
+<%= @url %>
+
+The link works once and expires in 15 minutes.
+
+If you did not ask for this, ignore this email — the address will not be added.
+
+--
+CODEbase

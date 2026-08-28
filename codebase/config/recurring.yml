@@ -1,0 +1,21 @@
+# Solid Queue recurring tasks. Started by `bin/jobs`.
+#
+# The digest runs DAILY and decides per person whether they are due, rather than
+# having separate weekly and monthly schedules. One code path, and a member who
+# switches frequency cannot fall into the gap between two jobs (P0-8).
+
+production:
+  clear_solid_queue_finished_jobs:
+    command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
+    schedule: every hour at minute 12
+
+  digest:
+    class: DigestMailerJob
+    # 08:00 Europe/Berlin. Mail that lands overnight gets read with the rest of
+    # the overnight pile; mail that lands at the start of the day does not.
+    schedule: every day at 8am
+
+development:
+  digest:
+    class: DigestMailerJob
+    schedule: every day at 8am

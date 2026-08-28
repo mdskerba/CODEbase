@@ -1,0 +1,35 @@
+Hello<%= " #{@person.full_name.split.first}" if @person.full_name.present? %>,
+
+Here is what has happened in CODEbase since <%= @payload.since.to_date.strftime("%-d %B") %>.
+
+<% if @payload.new_members.any? %>
+NEW MEMBERS<%= " IN #{@person.programme.to_s.upcase}" if @person.programme.present? %>
+<% @payload.new_members.each do |member| %>
+  <%= member.full_name %><%= " — #{member.headline}" if member.headline.present? %>
+  <%= person_url(member) %>
+<% end %>
+<% end %>
+<% if @payload.new_projects.any? %>
+NEW PROJECTS
+<% @payload.new_projects.each do |project| %>
+  <%= project.title %> — <%= project.one_liner %>
+  <%= project_url(project) %>
+<% end %>
+<% end %>
+<% if @payload.looking_for_matches.any? %>
+PEOPLE LOOKING FOR SOMETHING
+<% @payload.looking_for_matches.each do |member| %>
+  <%= member.full_name %> is looking for <%= member.looking_for.map { |v| v.tr("-", " ") }.to_sentence %>
+  <%= person_url(member) %>
+<% end %>
+<% end %>
+--
+
+You are getting this <%= @frequency %> because you opted in. Change how often,
+or turn it off entirely, in your settings:
+
+<%= @settings_url %>
+
+Or stop these immediately, without signing in:
+
+<%= @unsubscribe_url %>

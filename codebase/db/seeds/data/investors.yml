@@ -1,0 +1,251 @@
+# Curated seed for the investor database.
+#
+# TWO RULES GOVERN THIS FILE.
+#
+# 1. Everything here is a public, verifiable fact about a firm: its name, what
+#    kind of investor it is, roughly what stage it works at, where it is based,
+#    and its own website. Nothing here is an assessment. Assessments come from
+#    members who actually dealt with the firm, are attributed to them, and live
+#    in investor_ratings.
+#
+# 2. NO CHEQUE SIZES. They change constantly, are rarely stated precisely by the
+#    firms themselves, and a wrong number about a real company sitting in a
+#    seeded file is worse than a blank field — a member would filter on it and
+#    quietly get a wrong answer. Administrators and members fill these in from
+#    first-hand knowledge; the demo seed carries synthetic ranges so the filter
+#    is still exercisable in development.
+#
+# The list is weighted towards Berlin and the German-speaking market, then the
+# rest of Europe, because that is where CODE's founders actually raise. It is
+# short on purpose: a curated list of forty accurate entries is more useful than
+# four hundred approximate ones, and the free-text suggestion route is how it
+# grows.
+#
+# Sectors use the shared `domain` tag vocabulary from tags.yml. A sector that is
+# not already curated there will be created as a free tag, which is the same
+# behaviour members get.
+
+- name: Cherry Ventures
+  kind: fund
+  one_liner: Berlin early-stage fund investing across Europe from pre-seed onwards.
+  website: https://www.cherry.vc
+  country: Germany
+  city: Berlin
+  stages: [pre_seed, seed, series_a]
+
+- name: Point Nine Capital
+  kind: fund
+  one_liner: Berlin seed fund with a long-standing focus on B2B SaaS and marketplaces.
+  website: https://www.pointnine.com
+  country: Germany
+  city: Berlin
+  stages: [seed, series_a]
+  sectors: [SaaS, Marketplaces]
+
+- name: Project A Ventures
+  kind: fund
+  one_liner: Berlin fund that pairs capital with an in-house operational team.
+  website: https://www.project-a.com
+  country: Germany
+  city: Berlin
+  stages: [seed, series_a]
+
+- name: Earlybird Venture Capital
+  kind: fund
+  one_liner: European early-stage investor with offices in Berlin and Munich.
+  website: https://earlybird.com
+  country: Germany
+  city: Berlin
+  stages: [seed, series_a, series_b]
+
+- name: Atlantic Labs
+  kind: fund
+  one_liner: Berlin pre-seed and seed investor, frequently the first institutional cheque.
+  website: https://www.atlanticlabs.de
+  country: Germany
+  city: Berlin
+  stages: [pre_seed, seed]
+
+- name: Cavalry Ventures
+  kind: fund
+  one_liner: Berlin pre-seed and seed fund investing across Europe.
+  website: https://www.cavalry.vc
+  country: Germany
+  city: Berlin
+  stages: [pre_seed, seed]
+
+- name: 468 Capital
+  kind: fund
+  one_liner: Berlin early-stage fund with an infrastructure and deep-tech leaning.
+  website: https://www.468cap.com
+  country: Germany
+  city: Berlin
+  stages: [pre_seed, seed, series_a]
+
+- name: Visionaries Club
+  kind: fund
+  one_liner: Berlin B2B-focused funds backed by a network of European founders and family offices.
+  website: https://visionaries.club
+  country: Germany
+  city: Berlin
+  stages: [seed, series_a]
+
+- name: HV Capital
+  kind: fund
+  one_liner: German fund investing from seed through growth, based in Munich and Berlin.
+  website: https://www.hvcapital.com
+  country: Germany
+  city: Munich
+  stages: [seed, series_a, series_b, growth]
+
+- name: Lakestar
+  kind: fund
+  one_liner: European fund headquartered in Zurich with a Berlin presence.
+  website: https://www.lakestar.com
+  country: Switzerland
+  city: Zurich
+  stages: [seed, series_a, series_b]
+
+- name: Redalpine
+  kind: fund
+  one_liner: Swiss early-stage fund investing across European technology and health.
+  website: https://www.redalpine.com
+  country: Switzerland
+  city: Zurich
+  stages: [seed, series_a]
+
+- name: Speedinvest
+  kind: fund
+  one_liner: Vienna-headquartered European pre-seed and seed fund with sector-specialist teams.
+  website: https://www.speedinvest.com
+  country: Austria
+  city: Vienna
+  stages: [pre_seed, seed]
+
+- name: Creandum
+  kind: fund
+  one_liner: Nordic-rooted European early-stage fund.
+  website: https://www.creandum.com
+  country: Sweden
+  city: Stockholm
+  stages: [seed, series_a]
+
+- name: Northzone
+  kind: fund
+  one_liner: European fund investing from seed to growth, with offices in London and Stockholm.
+  website: https://northzone.com
+  country: United Kingdom
+  city: London
+  stages: [seed, series_a, series_b]
+
+- name: Balderton Capital
+  kind: fund
+  one_liner: London fund investing in European technology companies from early stage onwards.
+  website: https://www.balderton.com
+  country: United Kingdom
+  city: London
+  stages: [series_a, series_b]
+
+- name: Index Ventures
+  kind: fund
+  one_liner: European and US fund investing from seed through growth.
+  website: https://www.indexventures.com
+  country: United Kingdom
+  city: London
+  stages: [seed, series_a, series_b, growth]
+
+- name: Accel
+  kind: fund
+  one_liner: Global fund with a European team based in London.
+  website: https://www.accel.com
+  country: United Kingdom
+  city: London
+  stages: [seed, series_a, series_b, growth]
+
+- name: Seedcamp
+  kind: fund
+  one_liner: London pre-seed and seed fund, one of the earliest European seed investors.
+  website: https://seedcamp.com
+  country: United Kingdom
+  city: London
+  stages: [pre_seed, seed]
+
+- name: APX
+  kind: accelerator
+  one_liner: Berlin pre-seed investor and programme, a joint venture of Axel Springer and Porsche.
+  website: https://apx.vc
+  country: Germany
+  city: Berlin
+  stages: [pre_seed]
+
+- name: Antler
+  kind: accelerator
+  one_liner: Global programme that backs founders before a company exists, with a Berlin cohort.
+  website: https://www.antler.co
+  country: Germany
+  city: Berlin
+  stages: [pre_seed]
+
+- name: Entrepreneur First
+  kind: accelerator
+  one_liner: Talent investor that supports individuals before they have a company or a co-founder.
+  website: https://www.joinef.com
+  country: United Kingdom
+  city: London
+  stages: [pre_seed]
+
+- name: Techstars
+  kind: accelerator
+  one_liner: Global accelerator network running fixed-term programmes with a standard offer.
+  website: https://www.techstars.com
+  country: United States
+  city: New York
+  stages: [pre_seed, seed]
+
+- name: Y Combinator
+  kind: accelerator
+  one_liner: US accelerator running two batches a year on standard terms.
+  website: https://www.ycombinator.com
+  country: United States
+  city: San Francisco
+  stages: [pre_seed, seed]
+
+- name: High-Tech Gründerfonds
+  kind: fund
+  one_liner: German public-private seed fund, one of the most active seed investors in Germany.
+  website: https://www.htgf.de
+  country: Germany
+  city: Bonn
+  stages: [pre_seed, seed]
+
+- name: IBB Ventures
+  kind: fund
+  one_liner: Berlin-focused venture investor backed by the state development bank.
+  website: https://www.ibbventures.de
+  country: Germany
+  city: Berlin
+  stages: [seed, series_a]
+
+- name: EXIST-Gründerstipendium
+  kind: grant
+  one_liner: German federal grant supporting founders coming out of universities and research institutes.
+  website: https://www.exist.de
+  country: Germany
+  city: Berlin
+  stages: [pre_seed]
+
+- name: EIC Accelerator
+  kind: grant
+  one_liner: European Innovation Council instrument combining grant funding with optional equity.
+  website: https://eic.ec.europa.eu
+  country: Belgium
+  city: Brussels
+  stages: [pre_seed, seed]
+
+- name: b2venture
+  kind: fund
+  one_liner: Swiss early-stage fund working alongside an affiliated network of angel investors.
+  website: https://www.b2venture.vc
+  country: Switzerland
+  city: Zurich
+  stages: [pre_seed, seed]

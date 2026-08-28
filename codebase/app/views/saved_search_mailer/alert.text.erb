@@ -1,0 +1,23 @@
+Hello<%= " #{@person.full_name.split.first}" if @person.full_name.present? %>,
+
+New matches for your saved search "<%= @saved_search.name %>".
+
+<% if @people.any? %>
+PEOPLE
+<% @people.each do |person| %>
+  <%= person.full_name %><%= " — #{person.headline}" if person.headline.present? %>
+  <%= person_url(person) %>
+<% end %>
+<% end %>
+<% if @projects.any? %>
+PROJECTS
+<% @projects.each do |project| %>
+  <%= project.title %> — <%= project.one_liner %>
+  <%= project_url(project) %>
+<% end %>
+<% end %>
+See the full search: <%= @search_url %>
+
+--
+
+Manage or turn off your saved searches: <%= @settings_url %>

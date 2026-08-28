@@ -1,0 +1,23 @@
+{
+  "ignored_warnings": [
+    {
+      "fingerprint": "17150b909c0afabf29e5f4c10b3df6ddb61c36a5bb7a9542273976f325a49c86",
+      "warning_type": "SQL Injection",
+      "file": "app/services/search/query.rb",
+      "note": "The interpolated values are `document_column` and `text_column`, which each return one of two hardcoded string literals chosen by a boolean (`viewer&.alumnus?`). No request data reaches them. The actual user input is `filters.query`, bound as :q. Reviewed 2026-08-06; re-review if either helper ever takes an argument."
+    },
+    {
+      "fingerprint": "fd16e9a17b0ed20487a46d40f23a4224bd961d59b8a2a01f855e48d7d97de63a",
+      "warning_type": "SQL Injection",
+      "file": "app/services/search/document_builder.rb",
+      "note": "Every fragment being joined was produced by ActiveRecord::Base.sanitize_sql_array with ? placeholders immediately above, so the interpolation concatenates already-escaped SQL. The weights are the literals A-D from a frozen hash. Reviewed 2026-08-06; re-review if a fragment is ever built without sanitize_sql_array."
+    },
+    {
+      "fingerprint": "f3a44007defc91881433ee6cd07d2a2469454e46a62a683c6de12de4ba0c2d63",
+      "warning_type": "Mass Assignment",
+      "file": "app/controllers/settings/privacy_controller.rb",
+      "note": "`permit!` here hands an arbitrary hash to Privacy::ConsentRecorder, which is where the allowlist lives: it drops any key not in Consent::PURPOSES, casts values to a strict boolean, and only ever writes the current member's own consent rows. The database enforces the same list again through the consents_purpose_valid check constraint. Nothing here assigns to a model attribute. Reviewed 2026-08-06; re-review if ConsentRecorder stops filtering."
+    }
+  ],
+  "brakeman_version": "8.0.5"
+}

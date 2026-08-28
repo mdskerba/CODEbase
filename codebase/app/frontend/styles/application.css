@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/* Tailwind v4's automatic source detection does NOT pick up .erb, so any class
+   used only in a Rails view or helper is silently dropped from the build — the
+   markup looks right and the styles just aren't there. Declare them explicitly.
+   Paths are relative to this file (app/frontend/styles/). */
+@source "../../views/**/*.erb";
+@source "../../helpers/**/*.rb";
+@source "../**/*.{ts,tsx}";
+
+/* ---------------------------------------------------------------------------
+   CODEbase design tokens
+
+   The brief: a register of people who are willing to be interrupted. Not a
+   social network — the emotional core is "someone two cohorts ahead already
+   solved this."
+
+   TYPE. P0-9 rules out external fonts (a webfont CDN would send every visitor's
+   IP to a third party on every page view), so there is no bought typeface to
+   lean on. The personality comes from the pairing instead: a system grotesque
+   for human text, and the monospace face doing real work as a second voice for
+   everything that is genuinely a CODE — cohort codes (WS22), semester ranges,
+   facet counts. Those are typed data, and setting them in mono is honest rather
+   than decorative.
+
+   COLOUR. Near-monochrome, with the boldness spent in exactly one place: a deep
+   pine signal reserved for "can help with". That field is the whole difference
+   between this and LinkedIn — skills are what you know, can-help-with is what
+   you will answer a message about — so it is the one thing allowed to be loud.
+   --------------------------------------------------------------------------- */
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Ink is warm-black rather than pure black; paper is barely off-white rather
+     than cream. Both deliberately avoid the cream-and-terracotta register.
+
+     Three text tiers, and no more. There was a fourth — --color-faint, #97a0ab,
+     carrying programme abbreviations, facet counts, skill tags and the search
+     placeholder — but it measures 2.58:1 on paper, and every one of those is
+     real text a member has to read. There is no room for a tier below muted on
+     this background: muted is 4.6:1 and the AA floor is 4.5:1. The rail keeps
+     its hierarchy through position and the mono face instead of a fourth grey. */
+  --color-ink: #14181d;      /* 17.4:1 on paper */
+  --color-ink-soft: #3d4552; /*  9.4:1 */
+  --color-muted: #6b7480;    /*  4.6:1 — the lightest text this palette allows */
+  --color-paper: #fcfcfa;
+  --color-rule: #e3e6ea;
+  --color-rule-soft: #eef0f3;
+
+  /* The one signal colour. 5.6:1 on paper, so it carries text safely. */
+  --color-signal: #0b6e5f;
+  --color-signal-bg: #eaf5f2;
+  --color-signal-rule: #bfded6;
+
+  --color-warn: #8a5a00;
+  --color-warn-bg: #fdf6e7;
+  --color-danger: #a3222b;
+  --color-danger-bg: #fdf0f0;
+}
+
+/* The interface commits to a light palette. Declaring the scheme stops a
+   browser in dark mode inverting native form controls against it. */
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* --- Type utilities --------------------------------------------------------
+   Large text gets negative tracking, small uppercase labels get wide tracking.
+   This is most of where the typographic personality lives, so it is a named
+   utility rather than repeated ad hoc. */
+@utility display-lg {
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  font-weight: 640;
+  letter-spacing: -0.028em;
+  line-height: 1.06;
+}
+
+@utility display-md {
+  font-size: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
+  font-weight: 620;
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+}
+
+/* Section labels and eyebrows. Mono, because they label typed data. */
+@utility label-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Cohort codes, semester ranges, counts — the signature device. */
+@utility code-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+/* --- Quality floor ---------------------------------------------------------
+   Applied globally rather than remembered per component. */
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--color-signal-bg);
+  color: var(--color-signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

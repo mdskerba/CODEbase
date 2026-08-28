@@ -1,0 +1,14 @@
+A new report needs attention.
+
+  What:    <%= @report.reportable_type %> — <%= @label %>
+  Reason:  <%= Report::REASON_LABELS.fetch(@report.reason, @report.reason) %>
+  From:    <%= @report.reporter&.full_name || "an anonymous member" %>
+  When:    <%= @report.created_at.strftime("%-d %B %Y at %H:%M") %>
+
+<% if @report.details.present? %>
+They wrote:
+
+<%= @report.details %>
+<% end %>
+
+Review it here: <%= @url %>

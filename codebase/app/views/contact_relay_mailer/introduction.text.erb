@@ -1,0 +1,20 @@
+Hello<%= " #{@recipient.full_name}" if @recipient.full_name.present? %>,
+
+<%= @sender.full_name %> found you on CODEbase and would like an introduction.
+
+Their profile: <%= @sender_profile_url %>
+
+They wrote:
+
+<%= @request.body.to_s.lines.map { |line| "  #{line}" }.join %>
+
+--
+
+CODEbase has not given them your email address. If you would like to reply,
+just reply to this email and they will see your address — that is your choice
+to make.
+
+If you would rather not receive these at all, use this link and it takes
+effect immediately, with no need to sign in:
+
+<%= @unsubscribe_url %>

@@ -1,0 +1,14 @@
+Hello<%= " #{@person.full_name}" if @person.full_name.present? %>,
+
+You have not signed in to CODEbase for three years. We do not want to keep
+holding your data if you no longer want us to.
+
+If you would like to keep your profile, just sign in — that is all it takes:
+
+<%= @url %>
+
+If we do not hear from you by <%= @deadline.strftime("%-d %B %Y") %>, your
+account and personal data will be deleted automatically.
+
+--
+CODEbase

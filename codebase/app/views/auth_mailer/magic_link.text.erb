@@ -1,0 +1,15 @@
+Hello<%= " #{@person.full_name}" if @person.full_name.present? %>,
+
+Here is your sign-in link for CODEbase:
+
+<%= @url %>
+
+It works once and expires in 15 minutes.
+<% if @ip.present? %>
+This was requested from <%= @ip %>.
+<% end %>
+If you did not ask for it, you can ignore this email — nothing has changed on
+your account, and the link cannot be used to learn anything about it.
+
+--
+CODEbase

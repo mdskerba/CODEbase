@@ -1,0 +1,363 @@
+# Curated tag vocabulary seed (OQ-5: "a small curated seed plus free text, with periodic merging").
+# Free-text tags are normalised and deduplicated against this list on entry (P0-2 AC 4).
+# `kind` is one of: skill, tech, domain.
+
+skill:
+  # Software engineering
+  - Backend Development
+  - Frontend Development
+  - Full-Stack Development
+  - Mobile Development
+  - Web Development
+  - Game Development
+  - Embedded Systems
+  - Systems Programming
+  - API Design
+  - Database Design
+  - Software Architecture
+  - Distributed Systems
+  - Microservices
+  - DevOps
+  - Site Reliability Engineering
+  - Cloud Infrastructure
+  - Containerisation
+  - CI/CD
+  - Infrastructure as Code
+  - Observability
+  - Performance Optimisation
+  - Security Engineering
+  - Penetration Testing
+  - Cryptography
+  - Test Automation
+  - Quality Assurance
+  - Code Review
+  - Technical Writing
+  - Open Source Maintenance
+  - Refactoring
+  - Legacy Migration
+  - Accessibility Engineering
+  - Internationalisation
+  # Data and AI
+  - Data Engineering
+  - Data Analysis
+  - Data Visualisation
+  - Machine Learning
+  - Deep Learning
+  - Natural Language Processing
+  - Computer Vision
+  - Reinforcement Learning
+  - MLOps
+  - Prompt Engineering
+  - LLM Application Development
+  - Recommender Systems
+  - Statistics
+  - Experiment Design
+  - A/B Testing
+  - Business Intelligence
+  # Design
+  - Interaction Design
+  - User Interface Design
+  - User Experience Design
+  - Visual Design
+  - Design Systems
+  - Prototyping
+  - Wireframing
+  - Information Architecture
+  - Service Design
+  - Design Research
+  - Usability Testing
+  - Accessibility Design
+  - Motion Design
+  - Illustration
+  - Typography
+  - Branding
+  - Graphic Design
+  - Industrial Design
+  - 3D Modelling
+  - Animation
+  - Sound Design
+  - Video Production
+  - Photography
+  - Creative Direction
+  - Speculative Design
+  - Design Facilitation
+  # Product and management
+  - Product Management
+  - Product Strategy
+  - Product Discovery
+  - Roadmapping
+  - Requirements Gathering
+  - User Story Mapping
+  - Agile Facilitation
+  - Scrum
+  - Project Management
+  - Stakeholder Management
+  - Team Leadership
+  - Mentoring
+  - Hiring
+  - Public Speaking
+  - Workshop Facilitation
+  - Negotiation
+  - Pitching
+  - Community Building
+  # Business and entrepreneurship
+  - Entrepreneurship
+  - Business Model Design
+  - Fundraising
+  - Venture Capital
+  - Financial Modelling
+  - Accounting
+  - Bookkeeping
+  - Pricing Strategy
+  - Sales
+  - Business Development
+  - Partnerships
+  - Marketing Strategy
+  - Content Marketing
+  - Social Media Marketing
+  - Performance Marketing
+  - Search Engine Optimisation
+  - Email Marketing
+  - Copywriting
+  - Market Research
+  - Competitive Analysis
+  - Customer Support
+  - Customer Success
+  - Operations
+  - Supply Chain
+  - Legal Basics
+  - Contract Review
+  - Intellectual Property
+  - Data Protection and GDPR
+  - German Freelancing and Tax
+  - Grant Applications
+  - Thesis Supervision
+  - Academic Writing
+  - Teaching
+
+tech:
+  # Languages
+  - JavaScript
+  - TypeScript
+  - Python
+  - Ruby
+  - Go
+  - Rust
+  - Java
+  - Kotlin
+  - Swift
+  - C
+  - C++
+  - C#
+  - PHP
+  - Elixir
+  - Scala
+  - Haskell
+  - Clojure
+  - Lua
+  - R
+  - Julia
+  - Dart
+  - SQL
+  - Bash
+  - Solidity
+  # Frontend
+  - React
+  - Next.js
+  - Vue
+  - Nuxt
+  - Svelte
+  - SvelteKit
+  - Angular
+  - Astro
+  - Remix
+  - React Native
+  - Flutter
+  - Expo
+  - Tailwind CSS
+  - CSS
+  - HTML
+  - Sass
+  - Vite
+  - Webpack
+  - Three.js
+  - D3.js
+  - WebGL
+  - WebAssembly
+  - Electron
+  - Storybook
+  # Backend and data
+  - Node.js
+  - Deno
+  - Bun
+  - Express
+  - Fastify
+  - NestJS
+  - Ruby on Rails
+  - Django
+  - Flask
+  - FastAPI
+  - Spring
+  - Laravel
+  - Phoenix
+  - GraphQL
+  - REST
+  - gRPC
+  - WebSockets
+  - PostgreSQL
+  - MySQL
+  - SQLite
+  - MongoDB
+  - Redis
+  - Elasticsearch
+  - ClickHouse
+  - Neo4j
+  - Supabase
+  - Firebase
+  - Prisma
+  - Drizzle
+  - SQLAlchemy
+  - Kafka
+  - RabbitMQ
+  # Infra and tooling
+  - Docker
+  - Kubernetes
+  - Terraform
+  - Ansible
+  - AWS
+  - Google Cloud
+  - Azure
+  - Hetzner
+  - Scaleway
+  - Vercel
+  - Netlify
+  - Fly.io
+  - Cloudflare
+  - Nginx
+  - Linux
+  - Git
+  - GitHub Actions
+  - GitLab CI
+  - Sentry
+  - Grafana
+  - Prometheus
+  # Data and ML
+  - PyTorch
+  - TensorFlow
+  - JAX
+  - scikit-learn
+  - pandas
+  - NumPy
+  - Polars
+  - Hugging Face
+  - LangChain
+  - OpenAI API
+  - Anthropic API
+  - dbt
+  - Airflow
+  - Spark
+  - Jupyter
+  - Tableau
+  - Power BI
+  - Metabase
+  # Design and hardware
+  - Figma
+  - FigJam
+  - Sketch
+  - Adobe Illustrator
+  - Adobe Photoshop
+  - Adobe After Effects
+  - Adobe Premiere
+  - Blender
+  - Cinema 4D
+  - Rhino
+  - Fusion 360
+  - Framer
+  - Webflow
+  - Spline
+  - Unity
+  - Unreal Engine
+  - Godot
+  - TouchDesigner
+  - Arduino
+  - Raspberry Pi
+  - ESP32
+  - Processing
+  - p5.js
+  - Ableton Live
+  # Business tooling
+  - Notion
+  - Airtable
+  - Linear
+  - Jira
+  - HubSpot
+  - Salesforce
+  - Stripe
+  - Shopify
+  - Contentful
+  - Sanity
+  - Mailchimp
+  - Google Analytics
+  - Amplitude
+  - Mixpanel
+
+domain:
+  - Artificial Intelligence
+  - Climate and Sustainability
+  - Energy
+  - Mobility and Transport
+  - Health and Medtech
+  - Mental Health
+  - Biotech
+  - Education and EdTech
+  - Fintech
+  - Insurtech
+  - Proptech
+  - E-Commerce
+  - Retail
+  - Logistics
+  - Manufacturing
+  - Agriculture and Foodtech
+  - Government and Civic Tech
+  - Public Sector
+  - Non-Profit and Social Impact
+  - Accessibility and Inclusion
+  - Privacy and Digital Rights
+  - Cybersecurity
+  - Developer Tools
+  - Open Source
+  - Infrastructure
+  - Data Platforms
+  - Robotics
+  - Internet of Things
+  - Hardware
+  - Space
+  - Gaming
+  - Esports
+  - Music and Audio
+  - Film and Video
+  - Art and Culture
+  - Fashion
+  - Sports and Fitness
+  - Travel and Hospitality
+  - Real Estate
+  - Legal Tech
+  - HR and Recruiting
+  - Productivity
+  - Collaboration Tools
+  - Social Networks
+  - Creator Economy
+  - Marketplaces
+  - Advertising and Adtech
+  - Media and Publishing
+  - Journalism
+  - Research and Science
+  - Blockchain and Web3
+  - Quantum Computing
+  - Urban Planning
+  - Architecture
+  - Circular Economy
+  - Water and Sanitation
+  - Disaster Response
+  - Migration and Refugees
+  - Democracy and Participation
